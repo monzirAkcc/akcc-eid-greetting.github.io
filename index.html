@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Greeting Creator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'RB Regular';
+            src: url('RB Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        :root {
+            --bg-color: #ede6dc;
+            --container-bg: #ffffff;
+            --text-dark: #4a3e35;
+            --text-light: #7a6a5e;
+            --accent-primary: #c4866a;
+            --accent-secondary: #9e5f47;
+            --border-color: #d1c7bd;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #fdfbf7 0%, var(--bg-color) 100%);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle background decoration */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -10%;
+            width: 50%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(196,134,106,0.08) 0%, transparent 70%);
+            z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            right: -10%;
+            width: 60%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(158,95,71,0.06) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .container {
+            background: var(--container-bg);
+            padding: 45px 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(74, 62, 53, 0.08), 
+                        0 2px 10px rgba(74, 62, 53, 0.04);
+            text-align: center;
+            max-width: 420px;
+            width: 88%;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-wrapper {
+            margin-bottom: 24px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .logo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(158, 95, 71, 0.15);
+            border: 3px solid #fff;
+            background: #fff;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-wrapper:hover .logo {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        h1 {
+            margin: 0 0 10px 0;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 28px;
+            color: var(--text-dark);
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            margin: 0 0 32px 0;
+            color: var(--text-light);
+            font-size: 15px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-light);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .form-group.arabic label {
+            text-align: right;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 14px;
+            letter-spacing: 0;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px 20px;
+            box-sizing: border-box;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: #faf8f5;
+            color: var(--text-dark);
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: 'RB Regular', 'Tajawal', sans-serif;
+        }
+
+        input::placeholder {
+            color: #b5aba1;
+        }
+
+        input:focus {
+            background: #fff;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 4px rgba(196, 134, 106, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #fff;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(158, 95, 71, 0.25);
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(158, 95, 71, 0.35);
+            background: linear-gradient(135deg, #cc937a, #a8674f);
+        }
+
+        button:active {
+            transform: translateY(1px);
+            box-shadow: 0 4px 10px rgba(158, 95, 71, 0.2);
+        }
+
+        button svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .top-page-logo {
+            display: none; /* Hide the redundant background logo to keep it clean */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-wrapper">
+            <img src="logo.png" alt="App Logo" class="logo">
+        </div>
+        
+        <h1>Create Greeting</h1>
+        <p>Enter the details below to generate a beautifully customized Eid Mubarak card.</p>
+        
+        <form action="template.html" method="GET">
+            <div class="form-group arabic">
+                <label for="arabic_name">الاسم بالعربي</label>
+                <input type="text" name="arabic_name" id="arabic_name" placeholder="عاصم مطر" required autocomplete="off" dir="rtl">
+            </div>
+            
+            <div class="form-group">
+                <label for="english_name">English Name</label>
+                <input type="text" name="english_name" id="english_name" placeholder="ASEM MATAR" required autocomplete="off">
+            </div>
+            
+            <button type="submit">
+                Generate Card
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </form>
+    </div>
+</body>
+</html>
